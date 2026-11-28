@@ -4,10 +4,10 @@
 |---|---|
 | Hoạt động | F3-01: A-102 rà soát rủi ro lần cuối (M3 Task 3.4) |
 | Người lập | Nguyễn Phạm Mạnh Dũng (RES-03, chủ sổ rủi ro) |
-| Ngày | 26/11/2026 (W14, trước A-87 chạy thử và A-88 demo 27/11) |
+| Ngày | 26/11/2026; cập nhật 28/11/2026 sau A-87, A-88 và quyết định cổng (`docs/m3-m4-closeout-decisions.md`) |
 | Gốc | Sổ M3 `docs/m3/risk-register.md` (chốt 22/11, cập nhật 24/11); sổ V1.0 `docs/m2-report/generated/risks.md` (tag `baseline-v1.0`, không sửa) |
 | Dùng cho | Báo cáo cuối A-92 (M3 §3.4), F3-04 chiều "rủi ro", ma trận truy vết F4-03, sheet Risk Register của workbook (F3-05) |
-| Còn chờ | Kết quả A-87 (RES-02) và A-88 (RES-01); chấm lại R-G5-02, R-G5-03, R-M3-06 sau hai mốc này |
+| Còn chờ | Không. R-G5-03, R-M3-06, R-M3-08 đã chấm lại ngày 28/11 |
 
 Theo quy tắc 2 của `docs/m3-m4-final-work-division.md`, file này **không sửa** `docs/m3/risk-register.md`. Trạng thái cuối nằm ở đây. Mục 6 là các dòng để RES-03 dán vào workbook ngày 28/11. Thang điểm L × I và ngưỡng phải phản ứng (Score ≥ 10) giữ như sổ M3, mục 1.
 
@@ -32,11 +32,11 @@ Theo quy tắc 2 của `docs/m3-m4-final-work-division.md`, file này **không s
 | R-G2-01 | SSE chỗ trống không ổn định, không đạt O1 | 2 × 1 = 2 | 2 × 1 = 2 | **1 × 1 = 1** | **Đóng 24/11** | A-49: chậm nhất 155 ms so với giới hạn 5 s trong kịch bản 100 lượt. A-87 kỹ thuật: 6/6 số chỗ trống khớp |
 | R-G2-02 | Sửa hợp đồng API vào/ra làm hỏng bộ mô phỏng hoặc màn hình Staff | 3 × 2 = 6 | 2 × 2 = 4 | **1 × 2 = 2** | Đang theo dõi đến A-88 | A-65 thêm endpoint nhưng test hợp đồng A-79 vẫn đạt. P18 v1.1 khớp code (36 endpoint). Vẫn theo dõi vì F4-01 còn sửa giao diện |
 | R-G4-01 | Sửa vào/ra gây lỗi hồi quy | 3 × 2 = 6 | 2 × 2 = 4 | **1 × 2 = 2** | Đang theo dõi đến A-88 | A-68 không thấy hồi quy ở luồng KB-02..KB-05. D-01 là lỗi chạy song song bộ mô phỏng, không phải hồi quy, và đã sửa |
-| R-G4-02 | Thành viên không giữ được số giờ mỗi tuần | 2 × 3 = 6 | Đã xảy ra | — | **Đã xảy ra** (ISS-M3-03, ISS-M3-05) | Năng lực 190 h giảm còn 140 h (CR-01), rồi 150 h (W14 thêm 2 h mỗi người). Đến 26/11 dùng 136,75 h (`docs/m3/actuals.md`, pending #12). RES-03 vượt 4,25 h ở W14. Không ai ghi giờ thật (A-100) |
+| R-G4-02 | Thành viên không giữ được số giờ mỗi tuần | 2 × 3 = 6 | Đã xảy ra | — | **Đã xảy ra** (ISS-M3-03, ISS-M3-05) | Năng lực 190 h giảm còn 140 h (CR-01), rồi 150 h (W14 thêm 2 h mỗi người). Đến 28/11 dùng 145,25 h (`docs/m3/actuals.md`). RES-03 vượt 9,25 h ở W14. Không ai ghi giờ thật (A-100) |
 | R-G4-03 | Lần chạy test tự động đầu tiên lỗi nhiều | 3 × 3 = 9 | Đóng | — | Đóng 22/11 | Không xảy ra (181/181 ngày 19/11) |
-| R-G5-01 | Mô-đun chưa sửa xong khi dry run | 3 × 3 = 9 | 3 × 3 = 9 | **2 × 2 = 4** | Đang theo dõi | A-28, A-65 lên `main` ngày 24/11, trước A-87. F4-01 và phần FR-51 của F4-02 lên `main` qua PR #24 (`ac57507`), có retest `docs/final/res04/a49-retest.md`; FR-52 đã có qua PR #21. D-03 đã sửa ở PR #24, D-04 ở PR #38 (27/11). Chỉ còn D-05 (S3, RES-04) |
+| R-G5-01 | Mô-đun chưa sửa xong khi dry run | 3 × 3 = 9 | 3 × 3 = 9 | **2 × 2 = 4** | Đang theo dõi | A-28, A-65 lên `main` ngày 24/11, trước A-87. F4-01 và phần FR-51 của F4-02 lên `main` qua PR #24 (`ac57507`), có retest `docs/final/res04/a49-retest.md`; FR-52 đã có qua PR #21. D-03 đã sửa ở PR #24, D-04 ở PR #38 (27/11), D-05 ở `9066114` (28/11). Không còn lỗi mở từ A-68 |
 | R-G5-02 | Dry run tìm thấy nhiều lỗi hơn dự kiến | 3 × 3 = 9 | 4 × 3 = 12 | **3 × 2 = 6** | **Đã xảy ra một phần** (ISS-11) | A-68 tìm ra 6 lỗi (D-01..D-06; 0 lỗi S1, 4 lỗi S2, 2 lỗi S3). Hoạt động ứng phó đã chạy như kế hoạch: phân loại trong ngày, sửa D-01, D-02, D-06 trong 1-2 ngày. Phần còn lại (D-03, D-04, D-05) chỉ ảnh hưởng hiển thị. Chấm lại sau kết quả A-87 |
-| R-G5-03 | Khách hàng không xác nhận kịch bản hoặc demo | 3 × 3 = 9 | 3 × 3 = 9 | **3 × 3 = 9** | Mở đến 27/11 | Video CP-05 chưa gửi cho khách hàng (ISS-07, Q23 chưa đáp ứng). A-88 là lần xác nhận duy nhất còn lại trước khi nộp |
+| R-G5-03 | Khách hàng không xác nhận kịch bản hoặc demo | 3 × 3 = 9 | 3 × 3 = 9 | **3 × 3 = 9** | **Đã xảy ra** (28/11) | Video CP-05 chưa gửi (ISS-07, Q23 chưa đáp ứng). A-88 chạy nội bộ ngày 26/11 vì khách hàng không tham dự; CP-08 không có. Ảnh hưởng: M-04 và O5 chưa đạt; không đổi lịch hay chi phí. Ứng phó: CP-06 dự phòng, A-89 và A-92 ghi rõ chỉ là nghiệm thu nội bộ |
 
 ### 2.2 Rủi ro thêm trong M3
 
@@ -48,14 +48,14 @@ Theo quy tắc 2 của `docs/m3-m4-final-work-division.md`, file này **không s
 | R-M3-04 | Dùng song song hai bảng checkpoint | 3 × 1 = 3 | 3 × 1 = 3 | **2 × 1 = 2** | Đang theo dõi | CP-05 chấm theo P20 v1.2 mục 7.1, đúng bảng chính thức. Một hiện tượng gần giống đã xảy ra với mã CR (ISS-M3-04) |
 | R-M3-05 | Workbook trong repo lệch với bản trên Drive | 3 × 1 = 3 | 3 × 1 = 3 | **2 × 1 = 2** | Đang theo dõi đến 28/11 | Ứng phó: từ ngày 24/11 chỉ RES-03 được sửa workbook, và chỉ dán một lần ngày 28/11 (F3-05) |
 | R-G5-04 | Hạn nộp dời lên 29/11, không còn float | 4 × 4 = 16 | 4 × 4 = 16 | **3 × 4 = 12** | Mở đến 29/11 | Giảm L: mọi sản phẩm Must đã lên `main` và chạy kỹ thuật đạt trước 25/11. Đường găng còn lại chỉ là tài liệu: A-88 (27/11) → A-92 (28/11) → nộp (29/11). Mức vẫn **Cao** vì không còn float. Baseline V2.0 dự báo ngày 24,63/15 theo effort kế hoạch; tình hình thực tế tốt hơn dự báo (F3-02) |
-| R-M3-06 | Khách hàng không trả lời ngưỡng nghiệm thu gửi kèm Q28 | 3 × 2 = 6 | 3 × 2 = 6 | **2 × 2 = 4** | Mở đến 27/11 | Chạy kỹ thuật đã đạt đúng các ngưỡng nhóm đề xuất (100/100, 6/6, 3 s và 5 s). Còn chờ khách hàng chấp nhận ở A-88 |
+| R-M3-06 | Khách hàng không trả lời ngưỡng nghiệm thu gửi kèm Q28 | 3 × 2 = 6 | 3 × 2 = 6 | **2 × 2 = 4** | **Đã xảy ra** (28/11) | Khách hàng không trả lời. Mọi lần chạy đều đạt ngưỡng nhóm đề xuất (100/100, 6/6, 3 s và 5 s). A-89 ghi "Đạt" là đạt theo ngưỡng của nhóm |
 | R-M3-07 | Q34, Q35 chưa có code trước A-87 | 3 × 4 = 12 | 3 × 4 = 12 | — | **Đóng 24/11** | G-05 và G-08 lên `main` qua PR #21. Có test |
 
 ### 2.3 Rủi ro mới (26/11)
 
 | R-ID | Sự kiện rủi ro | Xác suất | Ảnh hưởng | L × I | Mức | Phụ trách | Giảm thiểu | Dự phòng | Phơi nhiễm (giờ) | Trạng thái |
 |---|---|---|---|---|---|---|---|---|---|---|
-| R-M3-08 | Báo cáo nộp khi cổng CP-05 còn mở: ISS-06..ISS-11 chưa được phân bổ và duyệt, điều kiện C2 (gửi video, Q23) mới chỉ được miễn theo lời nói | 50% | 1-2 giờ hoàn thiện hồ sơ; có thể bị trừ điểm chất lượng A-68 | 3 × 1 = **3** | Thấp | RES-02 (cổng), RES-01 (duyệt) | F2-03 nhật ký cổng ghi quyết định, ngày, người duyệt; RES-01 duyệt các ISS trước 28/11 | Nếu chưa đóng: A-92 ghi CP-05 là "đạt có điều kiện" kèm danh sách điều kiện còn mở, không ghi "đạt" | 0,75 | Mở |
+| R-M3-08 | Báo cáo nộp khi cổng CP-05 còn mở: ISS-06..ISS-11 chưa được phân bổ và duyệt, điều kiện C2 (gửi video, Q23) mới chỉ được miễn theo lời nói | 50% | 1-2 giờ hoàn thiện hồ sơ; có thể bị trừ điểm chất lượng A-68 | 3 × 1 = **3** | Thấp | RES-02 (cổng), RES-01 (duyệt) | F2-03 nhật ký cổng ghi quyết định, ngày, người duyệt; RES-01 duyệt các ISS trước 28/11 | Nếu chưa đóng: A-92 ghi CP-05 là "đạt có điều kiện" kèm danh sách điều kiện còn mở, không ghi "đạt" | 0,75 | **Đóng 28/11**: RES-01 quyết định CP-05 Đạt (chấp nhận C1, C4 mà không cần RES-02 xác minh độc lập; miễn C2). A-92 phải ghi là đạt nhờ miễn trừ |
 | R-M3-09 | Giảng viên hỏi về số giờ thực tế khi bảo vệ, nhưng các số đều là ước tính tái dựng | 40% | ≤ 2 giờ chuẩn bị giải thích; mất điểm M4 §4.2 nếu số trình bày như số đo | 3 × 1 = **3** | Thấp | RES-03 | Mọi bảng giờ ghi nhãn "ước tính, chưa đo"; F3-04 nêu cách tính và giới hạn | Trình bày đây là bài học (A-113): ghi giờ hằng ngày ngay từ W12 | 0,8 | Mở |
 
 ## 3. Rủi ro đã xảy ra: ảnh hưởng lên lịch, chi phí, phạm vi
@@ -66,7 +66,7 @@ Chi phí quy đổi theo đơn giá 50.000 VNĐ/giờ, như Change Log CR-04 (17
 |---|---|---|---|---|---|
 | R-G1-01 (vòng 3) | 15/11 | A-22 trễ 7 ngày (19/11 so với 12/11) | CR-02 4,25 h RES-01 (212.500 VNĐ) | Đổi 4 hành vi (Q28, Q31, Q32) | CR-02, PR #4 |
 | R-G1-01 (vòng 5) | 23/11 | A-28 hoàn thành 24/11, sau kế hoạch 20/11 4 ngày; không trễ A-87 | 6,0 h trong CR-04 (RES-03): Q37 1,5, Q38 2, Q45 1, Q44 0,5, Q46 1 (300.000 VNĐ). Đây cũng là nhóm D của CR-03 (RES-04); chỉ tính một lần, ở CR-04 | Thêm Q37, Q38, Q45; sửa 2 giả định sai (Q44, Q46) | PR #11, #17, rồi PR #21 |
-| R-G4-02 | Tuần 16/11 (CR-01) | Bỏ W15: M-05 từ 07/12 lên 29/11; A-108, A-89, A-110, A-112, A-113 gộp vào A-92 | Năng lực 190 h giảm còn 140 h, rồi 150 h; RES-03 vượt 4,25 h ở W14 | Phương án C: cắt bớt kiểm tra Should/Could, rút A-115 còn kịch bản demo | Quyết định phương án C (RES-01, 19/11), Baseline V2.0 |
+| R-G4-02 | Tuần 16/11 (CR-01) | Bỏ W15: M-05 từ 07/12 lên 29/11; A-108, A-89, A-110, A-112, A-113 gộp vào A-92 | Năng lực 190 h giảm còn 140 h, rồi 150 h; RES-03 vượt 9,25 h ở W14 | Phương án C: cắt bớt kiểm tra Should/Could, rút A-115 còn kịch bản demo | Quyết định phương án C (RES-01, 19/11), Baseline V2.0 |
 | R-M3-01 | 17/11 đến 24/11 | 0 ngày: làm trong A-28, A-65 trước A-87 | CR-04 (RES-03) +17,5 h (875.000 VNĐ), gồm 6,0 h của vòng 5 ở trên | +9 mục làm; 3 mục hoãn được khách hàng xác nhận | Chốt phạm vi P03 v0.4 §11.1 (1,5 h ứng phó) |
 | R-G5-02 (một phần) | 24/11 (A-68) | A-68 xong 24/11, sau kế hoạch 23/11 1 ngày; xử lý điều kiện và chạy lại C5 ngày 25/11 | Sửa D-01 khoảng 1 h, D-06 0,5 h (RES-05); D-03, D-04 thuộc RES-04 | Không đổi; D-05 có thể được chấp nhận để mở trong P14 | PR #26, #27, ISS-11 |
 | R-G5-04 | 19/11 | Mô hình V2.0 dự báo ngày 24,63/15; thực tế các mốc A-87 (26/11) và A-88 (27/11) vẫn giữ | Khoảng trống 21,3 h (33,9 h kể cả dự phòng) theo mô hình | Không cắt yêu cầu Must; RES-01 giữ A-72, A-76 | Phương án C, W14 thêm giờ, làm cuối tuần 28-29/11 |
