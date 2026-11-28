@@ -14,14 +14,14 @@
 | 1 | Chạy thử nghiệm thu nội bộ A-87 (CP-07): 100% AT Must đạt | RES-02, RES-04 | 26-27/11 | **Xong.** 13/13 AT đạt; CP-07 Đạt ngày 28/11 (`docs/final/res02/a87-dry-run.md`, `docs/m3-m4-closeout-decisions.md`) |
 | 2 | Demo A-88 (CP-08). Gửi video CP-05 cho khách hàng qua email (Q23) để xin xác nhận | RES-01, RES-05 | 27/11 | **Chạy nội bộ ngày 26/11** (RES-05, `2c5a587`) vì khách hàng không tham dự. Chưa gửi video; CP-08 chưa có |
 | 3 | Ghi kết quả nghiệm thu A-89 (`a-89-acceptance-section.md`) | RES-03, RES-04 | 28/11 | **Xong** 28/11 |
-| 4 | Chọn SHA nộp bài và gắn tag bàn giao (đề xuất `v1.0-delivery`), cùng tag `baseline-v1.0` (chưa có trên remote). `a77eb17` (Wayfind) lên `main` sau mọi lượt kiểm tra, nên cần chọn SHA đã kiểm hoặc kiểm lại | RES-01 | 29/11 | `git tag` trên remote; `docs/final/res03/recovery-forecast.md` R1 |
+| 4 | Chọn SHA nộp bài và gắn tag bàn giao (đề xuất `v1.0-delivery`), cùng tag `baseline-v1.0` (chưa có trên remote). Chỉ `21ac6ea` đã chạy đủ 400/400 test, lint và build. `9066114` (sửa D-05) và `a77eb17` (Wayfind) đều sau đó và chưa chạy lại đủ, nên SHA định nộp phải được chạy lại | RES-01 | 29/11 | `git tag` trên remote; `docs/final/res03/recovery-forecast.md` R1 |
 | 5 | Nộp gói bài A-116: PDF báo cáo, link repo, hướng dẫn chạy (P13), Baseline V1.0 + V2.0, weekly log | RES-01 nộp (F5-06); đề xuất RES-04 kiểm gói | 29/11 | Biên nhận LMS |
 
 **Sản phẩm bàn giao:**
 
 | Sản phẩm | Vị trí | Trạng thái lúc lập |
 |---|---|---|
-| Phần mềm (P04-P11) | Repo GitHub, nhánh `main` | Đủ phạm vi V1.0, CR-02, CR-03 và CR-04. 400/400 test trên `21ac6ea`; D-05 sửa trên `9066114`; `a77eb17` đổi giao diện (Wayfind) sau đó và chưa được kiểm |
+| Phần mềm (P04-P11) | Repo GitHub, nhánh `main` | Đủ phạm vi V1.0, CR-02, CR-03 và CR-04. 400/400 test trên `21ac6ea`; D-05 sửa trên `9066114` và `a77eb17` đổi giao diện (Wayfind); cả hai sau `21ac6ea`, chưa chạy lại đủ |
 | P13 Hướng dẫn cài đặt và demo | `docs/P13-huong-dan-cai-dat-va-demo.md`, README | v1.0. Đã chạy đủ 14 bước trên trình duyệt ngày 28/11 (Codex, `21ac6ea`; RES-01 chấp nhận). Chưa có thành viên nào ngoài tác giả tự chạy |
 | P14 Kết quả nghiệm thu | Báo cáo A-92, mục A-89 | Nghiệm thu nội bộ đạt; chưa có xác nhận của khách hàng |
 | P12 Hướng dẫn sử dụng | — | **Hoãn** theo baseline; P13 thay thế phần thao tác |

@@ -49,7 +49,7 @@
 | O1 | Thời gian hiển thị chỗ trống | ≤ 5 s | Chậm nhất 155 ms (A-49) | Đạt |
 | O3 | 4 chỉ số khớp số tính tay | Khớp | Khớp trên dữ liệu mẫu (A-77) | Đạt |
 | O4 | Ngoại lệ xử lý đúng; phí đúng | 5/5; 6/6 | 5/5 ngoại lệ đạt. Phí: 4/6 tổ hợp có test trên `main`, 6/6 trên nhánh chưa merge | Ngoại lệ **Đạt**; phí **Đạt một phần** |
-| O5 | P20 mục 4: 100% yêu cầu Must có ít nhất 1 test đạt; CP-07: 100% AT Must đạt | 100% | 13/13 AT đạt; ma trận P24 đã merge (PR #37); CP-07 Đạt ngày 28/11 | Đạt theo ngưỡng của nhóm |
+| O5 | P20 mục 4: 100% yêu cầu Must có ít nhất 1 test đạt; CP-07: 100% AT Must đạt | 100% | 13/13 AT đạt trong A-87, riêng AT-06 test tự động trên `main` mới phủ 4/6 tổ hợp phí; ma trận P24 đã merge (PR #37); CP-07 Đạt ngày 28/11 | Đạt theo ngưỡng của nhóm |
 | O5 | SRS v2.1: đạt tiêu chí nghiệm thu của khách hàng | Khách hàng xác nhận | Không có: A-88 là buổi nội bộ; video CP-05 chưa gửi khách hàng (ISS-07, Q23) | **Chưa đạt** |
 
 Các ngưỡng trên do nhóm đề xuất kèm Q28. Khách hàng không trả lời phần này (R-M3-06), nên "Đạt" ở đây là đạt theo ngưỡng của nhóm, chưa phải ngưỡng khách hàng đã chấp nhận.
@@ -65,11 +65,11 @@ Các ngưỡng trên do nhóm đề xuất kèm Q28. Khách hàng không trả l
 | AT-06 | Test đủ 6 tổ hợp phí chưa lên `main` | — | RES-04 | Mở; ghi là làm một phần trong A-110 |
 | Trình duyệt | Mới kiểm Chrome; Q43 yêu cầu cả Edge và Firefox | — | RES-02 | **Mở** |
 
-Đã đóng trước đó: D-01 (PR #26), D-02 (A-28), D-06 (PR #27). Các vấn đề đã biết lúc bàn giao nằm trong `a-112-closure-plan.md` mục 2.
+Đã xử lý trước đó: D-01 sửa (PR #26), D-02 đóng (A-28), D-06 sửa (PR #27). Các vấn đề đã biết lúc bàn giao nằm trong `a-112-closure-plan.md` mục 2.
 
 ## 5. Kết luận
 
-**Nghiệm thu nội bộ: đạt.** Cả 13 kịch bản AT đều đạt, và các thước đo O1-O3 đạt ngưỡng nhóm đề xuất. O4 đạt về ngoại lệ, còn phí chỉ đạt một phần vì test trên `main` mới phủ 4/6 tổ hợp. CP-05 và CP-07 đạt ngày 28/11, nhưng là nhờ quyết định miễn trừ của RES-01, không phải nhờ xác minh độc lập. A-92 phải ghi đúng như vậy. Chưa kiểm Edge và Firefox.
+**Nghiệm thu nội bộ: đạt.** Cả 13 kịch bản AT đều đạt trong A-87 (riêng AT-06 test tự động trên `main` mới phủ 4/6 tổ hợp phí), và các thước đo O1-O3 đạt ngưỡng nhóm đề xuất. O4 đạt về ngoại lệ, còn phí chỉ đạt một phần vì test trên `main` mới phủ 4/6 tổ hợp. CP-05 và CP-07 đạt ngày 28/11, nhưng là nhờ quyết định miễn trừ của RES-01, không phải nhờ xác minh độc lập. A-92 phải ghi đúng như vậy. Chưa kiểm Edge và Firefox.
 
 **Nghiệm thu của khách hàng: chưa có.** A-88 là buổi demo nội bộ, và chưa có email nào gửi khách hàng (Q23). Vì vậy M-04 và O5 theo SRS ghi là chưa đạt. Đây là điểm khác so với Baseline V1.0, nơi M-04 cần "video demo và email xác nhận của khách hàng (Q23, Q11)". Nếu giảng viên xác nhận trước khi nộp hoặc tại buổi viva, thì ghi ngày và nội dung xác nhận vào đây.
 

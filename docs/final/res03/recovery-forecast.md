@@ -16,7 +16,7 @@ Mô hình V2.0 kết thúc ở ngày 24,63 trên cửa sổ 15 ngày, vì nó d�
 
 | # | Việc | Phụ thuộc | Người làm (hiện tại) | Ước tính (giờ) | Hạn đề xuất |
 |---|---|---|---|---:|---|
-| R1 | Chọn SHA nộp bài. `a77eb17` (Wayfind) lên `main` sau mọi lượt kiểm tra. Có hai cách: nộp tại SHA đã kiểm, hoặc chạy lại `npm test`, `lint`, `build` và AT-01/AT-02 trên SHA mới | — | RES-01 quyết định | 0,25 (chọn SHA cũ) hoặc 1,0 (kiểm lại) | 28/11 |
+| R1 | Chọn SHA nộp bài. Chỉ `21ac6ea` đã chạy đủ 400/400 test, lint và build. `9066114` (sửa D-05) và `a77eb17` (Wayfind) đều sau đó và chưa chạy lại đủ. Có hai cách: nộp `21ac6ea` (không có bản sửa D-05), hoặc chạy lại `npm test`, `lint`, `build` và AT-01/AT-02 trên SHA được chọn | — | RES-01 quyết định | 0,25 (chọn SHA cũ) hoặc 1,0 (kiểm lại) | 28/11 |
 | R2 | Sửa A-92 theo các góp ý ngày 28/11: Wayfind, §3.2 số giờ ví dụ, §3.3, §3.4, §4.2 dùng F3-04 | R1, F3-04 | RES-01 | 2,0 | 29/11 sáng |
 | R3 | Review A-92 bản cuối | R2 | RES-02 | 0,5 | 29/11 trưa |
 | R4 | Merge PR của RES-03 (F3-04, actuals, A-89, A-112, A-114, dự báo này) | review | RES-01 | 0,25 | 28/11 |
@@ -44,18 +44,18 @@ Cả nhóm còn khoảng 8 giờ năng lực trên giấy (RES-02 và RES-04). T
 
 ## 4. Đề xuất phục hồi (RES-01 quyết định)
 
-1. **R1 chọn nộp tại SHA đã kiểm**, ví dụ `9066114` (sau khi sửa D-05). Nếu muốn nộp `a77eb17` thì giao RES-02 chạy lại test, lint, build và AT-01/AT-02, khoảng 1 h, vì RES-02 còn 4 h.
+1. **R1: giao RES-02 chạy lại test, lint, build và AT-01/AT-02** trên SHA định nộp, khoảng 1 h (RES-02 còn 4 h). Đề xuất chọn `9066114` (đã có bản sửa D-05, chưa có Wayfind). Chỉ nộp `21ac6ea` nếu không kịp chạy lại, và khi đó ghi D-05 là lỗi còn mở.
 2. **Chuyển R8 (kiểm gói nộp) cho RES-04.** V2.0 cũng giao A-116 cho RES-04, và RES-04 còn 4 h. RES-01 chỉ duyệt PDF và bấm nộp (R9).
 3. **R5 workbook:** đề xuất **bỏ workbook khỏi hồ sơ nộp**. Báo cáo đã có nhật ký tuần, kế hoạch và thực tế, rủi ro và chất lượng, đúng yêu cầu của đề bài. Một workbook cũ nộp kèm sẽ mâu thuẫn với báo cáo (R-M3-05). Nếu RES-01 muốn giữ workbook thì RES-03 cập nhật trong 1 h ngày 29/11.
 4. **Mốc:** R2 xong 29/11 trước 11:00, R3 trước 14:00, R8 trước 17:00, R9 trước 20:00, để vẫn còn thời gian nếu LMS có sự cố.
 
-Theo đề xuất này, phần của RES-01 còn khoảng 3,6 giờ (R2, R4, R6, R7, R9, R10), nằm trong cam kết làm ngày 29/11. **Dự báo nộp: 29/11, đúng mục tiêu.** Dự báo này đúng với điều kiện RES-01 làm được khoảng 3,6 giờ ngày 29/11.
+Theo đề xuất này, phần của RES-01 còn khoảng 3,85 giờ (R1, R2, R4, R6, R7, R9, R10), nằm trong cam kết làm ngày 29/11. **Dự báo nộp: 29/11, đúng mục tiêu.** Dự báo này đúng với điều kiện RES-01 làm được khoảng 3,85 giờ ngày 29/11.
 
 ## 5. Cần RES-01 quyết định
 
 | # | Quyết định | Đề xuất của RES-03 |
 |---|---|---|
-| D1 | SHA nộp bài (R1) | Nộp tại SHA đã kiểm, hoặc giao RES-02 kiểm lại `a77eb17` |
+| D1 | SHA nộp bài (R1) | Giao RES-02 kiểm lại `9066114`; chỉ nộp `21ac6ea` nếu không kịp |
 | D2 | Chuyển R8 cho RES-04 | Đồng ý |
 | D3 | Workbook: cập nhật hay bỏ khỏi hồ sơ nộp | Bỏ |
 | D4 | Duyệt lịch phục hồi này (F1-03), ghi ngày duyệt | — |
