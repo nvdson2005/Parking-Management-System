@@ -35,9 +35,9 @@ Mô hình V2.0 kết thúc ở ngày 24,63 trên cửa sổ 15 ngày, vì nó d�
 | Thành viên | Đã dùng ở W14 (ước tính) | Năng lực W14 | Còn lại | Việc còn lại | Kết luận |
 |---|---:|---:|---:|---:|---|
 | RES-01 | 11,5 (đến 26/11) cộng 27-28/11 chưa ghi | 12 | khoảng 0 | 4,6-5,35 | **Thiếu**: phụ thuộc cam kết làm 28-29/11 |
-| RES-02 | 8 | 12 | 4 | 1,25 | Đủ |
+| RES-02 | 8 | 12 | 4 | 1,25 (2,25 theo đề xuất mục 4) | Đủ |
 | RES-03 | 21,25 | 12 | âm 9,25 | 0,75-1,75 | Vượt, nhưng phần còn lại nhỏ |
-| RES-04 | 8 | 12 | 4 | 0,75 | Đủ |
+| RES-04 | 8 | 12 | 4 | 0,75 (1,5 theo đề xuất mục 4) | Đủ |
 | RES-05 | 13 | 12 | âm 1 | 0,75 | Vượt nhẹ |
 
 Cả nhóm còn khoảng 8 giờ năng lực trên giấy (RES-02 và RES-04). Tổng việc còn lại xấp xỉ bằng con số này. Rủi ro nằm ở chỗ việc dồn vào **RES-01**: R2, R8, R9 nối tiếp nhau trên đường găng R1 → R2 → R3 → R8 → R9.
@@ -50,6 +50,8 @@ Cả nhóm còn khoảng 8 giờ năng lực trên giấy (RES-02 và RES-04). T
 4. **Mốc:** R2 xong 29/11 trước 11:00, R3 trước 14:00, R8 trước 17:00, R9 trước 20:00, để vẫn còn thời gian nếu LMS có sự cố.
 
 Theo đề xuất này, phần của RES-01 còn khoảng 3,85 giờ (R1, R2, R4, R6, R7, R9, R10), nằm trong cam kết làm ngày 29/11. **Dự báo nộp: 29/11, đúng mục tiêu.** Dự báo này đúng với điều kiện RES-01 làm được khoảng 3,85 giờ ngày 29/11.
+
+**Tổng theo đề xuất mục 4:** khoảng **9,1 giờ** (10,1 giờ nếu cập nhật workbook). RES-01 3,85; RES-02 2,25 (thêm 1 giờ chạy lại R1); RES-03 0,75 đến 1,75; RES-04 1,5 (nhận R8); RES-05 0,75. RES-02 và RES-04 vẫn nằm trong 4 giờ còn lại của mỗi người.
 
 ## 5. Cần RES-01 quyết định
 

@@ -69,7 +69,7 @@ Các ngưỡng trên do nhóm đề xuất kèm Q28. Khách hàng không trả l
 
 ## 5. Kết luận
 
-**Nghiệm thu nội bộ: đạt.** Cả 13 kịch bản AT đều đạt trong A-87 (riêng AT-06 test tự động trên `main` mới phủ 4/6 tổ hợp phí), và các thước đo O1-O3 đạt ngưỡng nhóm đề xuất. O4 đạt về ngoại lệ, còn phí chỉ đạt một phần vì test trên `main` mới phủ 4/6 tổ hợp. CP-05 và CP-07 đạt ngày 28/11, nhưng là nhờ quyết định miễn trừ của RES-01, không phải nhờ xác minh độc lập. A-92 phải ghi đúng như vậy. Chưa kiểm Edge và Firefox.
+**Nghiệm thu nội bộ: đạt.** Cả 13 kịch bản AT đều đạt trong A-87, và các thước đo O1-O3 đạt ngưỡng nhóm đề xuất. O4 đạt về ngoại lệ, còn phí chỉ đạt một phần vì test trên `main` mới phủ 4/6 tổ hợp. CP-05 và CP-07 đạt ngày 28/11, nhưng là nhờ quyết định miễn trừ của RES-01, không phải nhờ xác minh độc lập. A-92 phải ghi đúng như vậy. Chưa kiểm Edge và Firefox.
 
 **Nghiệm thu của khách hàng: chưa có.** A-88 là buổi demo nội bộ, và chưa có email nào gửi khách hàng (Q23). Vì vậy M-04 và O5 theo SRS ghi là chưa đạt. Đây là điểm khác so với Baseline V1.0, nơi M-04 cần "video demo và email xác nhận của khách hàng (Q23, Q11)". Nếu giảng viên xác nhận trước khi nộp hoặc tại buổi viva, thì ghi ngày và nội dung xác nhận vào đây.
 
