@@ -127,4 +127,4 @@ Phần đọc P18 (1,5 giờ) được tính vào A-23 ở mục 3. Các phần 
 
 - [x] RES-02, RES-05 tự khai giờ cả tuần (28/11); đã thay vào mục 4.
 - [ ] Sau 29/11: thêm giờ của RES-01 từ 27/11 và 2 giờ dự kiến của RES-03 ngày 29/11; chốt cột W14.
-- [ ] F3-05 (workbook): chờ RES-01 quyết định cập nhật hay bỏ workbook khỏi hồ sơ nộp (`docs/final/res03/recovery-forecast.md`).
+- [ ] F3-05 (workbook), 29/11: chép bảng mục 3 vào sheet **Planned vs Actual** và tổng mục 4 vào **Task Log**.

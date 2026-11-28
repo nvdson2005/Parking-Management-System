@@ -97,4 +97,4 @@ Sản phẩm đạt các ngưỡng nhóm đặt ra (13/13 AT trong A-87, 400/400
 ## 8. Việc tiếp theo
 
 - [ ] Sau ngày 29/11: cộng giờ từ 27/11 của RES-01 và phần việc còn lại, rồi cập nhật mục 1 và mục 2.
-- [ ] Workbook (F3-05): chờ RES-01 quyết định cập nhật hay bỏ khỏi hồ sơ nộp. Đề bài không bắt buộc workbook; nhật ký tuần, kế hoạch và thực tế, rủi ro và chất lượng đã có trong báo cáo.
+- [ ] Workbook (F3-05): RES-03 dán số liệu của file này và `actuals.md` vào sheet Planned vs Actual ngày 29/11.

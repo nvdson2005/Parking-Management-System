@@ -27,7 +27,7 @@
 | P12 Hướng dẫn sử dụng | — | **Hoãn** theo baseline; P13 thay thế phần thao tác |
 | P02 SRS, P03 CSDL, P18 kiến trúc và API | `docs/m2-report/products/`, `docs/m2-report/v2.0/products/` | P03 v0.6 (CP-03 đã review 23/11; PR #11 và #17 đã lên `main` 24/11); P18 v1.0/v1.1 (CP-02: RES-03 ghi 23/11, RES-02 đồng ý 26/11, duyệt phía dự án 28/11; P18 v1.1 merge qua PR #22); SRS v2.0, v2.1 theo vòng 5 (RES-04, PR #16, #22) |
 | Baseline V1.0, V2.0 | Tag `baseline-v1.0` (chưa có trên remote); `docs/reports/m2-report/generated/`, `generated-v2/` | RES-01 duyệt V2.0 ngày 27/11. Lịch phục hồi chờ duyệt (`docs/final/res03/recovery-forecast.md`) |
-| Sổ rủi ro, Change Log, Quality Evidence, Task Log | `docs/m3/`, `docs/final/`; workbook trong `resources/` | Báo cáo A-92 là bản chính. Workbook chưa cập nhật; chờ RES-01 quyết định cập nhật hay bỏ khỏi hồ sơ nộp (R-M3-05) |
+| Sổ rủi ro, Change Log, Quality Evidence, Task Log | `docs/m3/`, `docs/final/`; workbook trong `resources/` | Báo cáo A-92 là bản chính. RES-03 cập nhật workbook ngày 29/11 (F3-05, R-M3-05) |
 
 ## 2. Vấn đề còn mở khi bàn giao
 
