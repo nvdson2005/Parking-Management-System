@@ -1,0 +1,68 @@
+name: Deploy Smart Parking
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          DATABASE_URL: file:./ci.db
+          AUTH_SECRET: ci-build-only-secret
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    concurrency:
+      group: smart-parking-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Upload and deploy the verified commit
+        env:
+          AZURE_HOST: ${{ vars.AZURE_HOST }}
+          AZURE_SSH_HOST: ${{ vars.AZURE_SSH_HOST }}
+          AZURE_USER: ${{ vars.AZURE_USER }}
+          AZURE_SSH_KEY: ${{ secrets.AZURE_SSH_KEY }}
+          AZURE_KNOWN_HOSTS: ${{ secrets.AZURE_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          : "${AZURE_HOST:?}" "${AZURE_USER:?}" "${AZURE_SSH_KEY:?}" "${AZURE_KNOWN_HOSTS:?}"
+          umask 077
+          key="$RUNNER_TEMP/smart-parking-key"
+          hosts="$RUNNER_TEMP/smart-parking-known-hosts"
+          printf '%s\n' "$AZURE_SSH_KEY" > "$key"
+          printf '%s\n' "$AZURE_KNOWN_HOSTS" > "$hosts"
+          target="$AZURE_USER@${AZURE_SSH_HOST:-$AZURE_HOST}"
+
+          git archive "$GITHUB_SHA" | ssh -T -i "$key" \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$hosts" -o ConnectTimeout=15 \
+            "$target" "install -d /srv/smart-parking/releases &&
+              release=\$(mktemp -d /srv/smart-parking/releases/$GITHUB_SHA.XXXXXX) &&
+              tar -xf - -C \"\$release\" &&
+              bash \"\$release/scripts/deploy-azure.sh\" \"\$release\""
+
+          curl --fail --silent --show-error --retry 5 --max-time 10 \
+            "https://$AZURE_HOST/login" > /dev/null
