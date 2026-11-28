@@ -33,12 +33,14 @@ export default async function CustomerPage() {
           </Link>
         ))}
       </nav>
-      {lots.map((lot) => (
-        <LotInfoCard key={lot.id} lot={lot} lang={lang} />
-      ))}
-      {group ? <MyTariffCard group={group} tariffs={tariffs} lang={lang} /> : null}
-      {group ? <GroupRequestForm current={group} requested={requested} /> : null}
       <LiveAvailability initial={initial} role="CUSTOMER" renderedAt={new Date().toISOString()} />
+      <div className="parking-support">
+        {lots.map((lot) => (
+          <LotInfoCard key={lot.id} lot={lot} lang={lang} />
+        ))}
+        {group ? <MyTariffCard group={group} tariffs={tariffs} lang={lang} /> : null}
+        {group ? <GroupRequestForm current={group} requested={requested} /> : null}
+      </div>
     </div>
   )
 }

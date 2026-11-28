@@ -61,7 +61,7 @@ export function LiveAvailability({
   return (
     <div className="flex flex-col gap-4">
       {lots.map((lot) => (
-        <Card key={lot.lotId}>
+        <Card key={lot.lotId} className="parking-board">
           <CardHeader>
             <CardTitle>{lot.lotName}</CardTitle>
             <CardDescription>
@@ -91,7 +91,7 @@ export function LiveAvailability({
                       <TableCell>{zone.zoneName}</TableCell>
                       <TableCell>{t(`availability.vehicleTypes.${type.vehicleType}`)}</TableCell>
                       <TableCell>
-                        <span className="inline-flex items-center gap-2">
+                        <span className="parking-board-count inline-flex items-center gap-2">
                           {type.free}
                           {type.free === 0 ? <Badge variant="destructive">{t('availability.full')}</Badge> : null}
                         </span>

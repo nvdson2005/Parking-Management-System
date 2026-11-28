@@ -1,3 +1,5 @@
+/* Hallmark · v2.0.0 · theme: Wayfind (by request) · shape: app screen · redesign: full · signature: live occupancy board */
+/* Critique · Make availability and the next action readable from a glance at the first viewport. */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -7,9 +9,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-be-vietnam-pro);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-geist-sans);
+  --font-heading: var(--font-be-vietnam-pro);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,81 +51,324 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: #eff2f5;
+  --foreground: #11151f;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #254ccb;
+  --primary-foreground: var(--card);
+  --secondary: #e3e8ef;
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: #4d5768;
+  --accent: #e0e8fc;
+  --accent-foreground: var(--foreground);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #9aa7b8;
+  --input: #728095;
+  --ring: var(--primary);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --night-background: oklch(0.145 0 0);
+  --night-foreground: oklch(0.985 0 0);
+  --night-card: oklch(0.205 0 0);
+  --night-card-foreground: oklch(0.985 0 0);
+  --night-popover: oklch(0.205 0 0);
+  --night-popover-foreground: oklch(0.985 0 0);
+  --night-primary: oklch(0.922 0 0);
+  --night-primary-foreground: oklch(0.205 0 0);
+  --night-secondary: oklch(0.269 0 0);
+  --night-secondary-foreground: oklch(0.985 0 0);
+  --night-muted: oklch(0.269 0 0);
+  --night-muted-foreground: oklch(0.708 0 0);
+  --night-accent: oklch(0.269 0 0);
+  --night-accent-foreground: oklch(0.985 0 0);
+  --night-destructive: oklch(0.704 0.191 22.216);
+  --night-border: oklch(1 0 0 / 10%);
+  --night-input: oklch(1 0 0 / 15%);
+  --night-ring: oklch(0.556 0 0);
+  --night-chart-1: oklch(0.87 0 0);
+  --night-chart-2: oklch(0.556 0 0);
+  --night-chart-3: oklch(0.439 0 0);
+  --night-chart-4: oklch(0.371 0 0);
+  --night-chart-5: oklch(0.269 0 0);
+  --night-sidebar: oklch(0.205 0 0);
+  --night-sidebar-foreground: oklch(0.985 0 0);
+  --night-sidebar-primary: oklch(0.488 0.243 264.376);
+  --night-sidebar-primary-foreground: oklch(0.985 0 0);
+  --night-sidebar-accent: oklch(0.269 0 0);
+  --night-sidebar-accent-foreground: oklch(0.985 0 0);
+  --night-sidebar-border: oklch(1 0 0 / 10%);
+  --night-sidebar-ring: oklch(0.556 0 0);
+  --board-ink: #11151f;
+  --board-paper: #f4f7fb;
+  --board-rule: #667084;
+  --board-figure: #ffcb69;
+  --radius: 0px;
+  --sidebar: #e5ebf2;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--primary);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: var(--night-background);
+  --foreground: var(--night-foreground);
+  --card: var(--night-card);
+  --card-foreground: var(--night-card-foreground);
+  --popover: var(--night-popover);
+  --popover-foreground: var(--night-popover-foreground);
+  --primary: var(--night-primary);
+  --primary-foreground: var(--night-primary-foreground);
+  --secondary: var(--night-secondary);
+  --secondary-foreground: var(--night-secondary-foreground);
+  --muted: var(--night-muted);
+  --muted-foreground: var(--night-muted-foreground);
+  --accent: var(--night-accent);
+  --accent-foreground: var(--night-accent-foreground);
+  --destructive: var(--night-destructive);
+  --border: var(--night-border);
+  --input: var(--night-input);
+  --ring: var(--night-ring);
+  --chart-1: var(--night-chart-1);
+  --chart-2: var(--night-chart-2);
+  --chart-3: var(--night-chart-3);
+  --chart-4: var(--night-chart-4);
+  --chart-5: var(--night-chart-5);
+  --sidebar: var(--night-sidebar);
+  --sidebar-foreground: var(--night-sidebar-foreground);
+  --sidebar-primary: var(--night-sidebar-primary);
+  --sidebar-primary-foreground: var(--night-sidebar-primary-foreground);
+  --sidebar-accent: var(--night-sidebar-accent);
+  --sidebar-accent-foreground: var(--night-sidebar-accent-foreground);
+  --sidebar-border: var(--night-sidebar-border);
+  --sidebar-ring: var(--night-sidebar-ring);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  /* font-sans on <body>: the Geist variable is defined by a class on <body>
-     (layout.tsx), so on <html> it would be undefined (spec 006, T020). */
+  ::selection {
+    background: var(--accent);
+    color: var(--foreground);
+  }
+
+  html, body {
+    scrollbar-color: var(--input) var(--background);
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-background text-foreground font-sans;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+.parking-shell {
+  min-height: 100dvh;
+}
+
+.parking-header {
+  background: var(--card);
+  border-bottom: 2px solid var(--foreground);
+}
+
+.parking-header-inner,
+.parking-workspace {
+  width: min(100% - 2rem, 88rem);
+  margin-inline: auto;
+}
+
+.parking-header-inner {
+  min-height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.parking-brand,
+.parking-tools {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.parking-brand {
+  min-height: 44px;
+  font-weight: 800;
+}
+
+.parking-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  aspect-ratio: 1;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.parking-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+  padding-block: .75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.parking-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .375rem .75rem;
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+.parking-nav a:active,
+.parking-nav a:hover {
+  background: var(--secondary);
+}
+
+.parking-nav a[aria-current] {
+  color: var(--primary);
+  background: var(--accent);
+  box-shadow: inset 0 -2px var(--primary);
+}
+
+.parking-shell--rail .parking-workspace {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 3rem);
+}
+
+.parking-shell--rail .parking-nav {
+  align-content: start;
+  flex-direction: column;
+  padding: 1.25rem .75rem;
+  border: solid var(--sidebar-border);
+  border-width: 0 1px 0 0;
+  background: var(--sidebar);
+}
+
+.parking-shell--rail .parking-nav a[aria-current] {
+  box-shadow: inset 2px 0 var(--primary);
+}
+
+.parking-menu[data-slot="button"] {
+  display: none;
+}
+
+.parking-main {
+  min-width: 0;
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+  padding-inline: .125rem;
+}
+
+.parking-main h1 {
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.parking-main [data-slot="card"] {
+  border: 1px solid var(--border);
+  box-shadow: none;
+  --card-spacing: 1.25rem;
+}
+
+.parking-main [data-slot="table-container"] {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.parking-main th,
+.parking-main td {
+  padding: .625rem .75rem;
+}
+
+.parking-main th {
+  background: var(--secondary);
+  border-bottom: 2px solid var(--border);
+}
+
+.parking-board[data-slot="card"] {
+  --muted-foreground: var(--board-paper);
+  --foreground: var(--board-paper);
+  --border: var(--board-rule);
+  --secondary: var(--board-ink);
+  --card: var(--board-ink);
+  --card-foreground: var(--board-paper);
+  --muted: var(--board-rule);
+}
+
+.parking-board-count {
+  color: var(--board-figure);
+  font-weight: 800;
+}
+
+.parking-auth {
+  width: min(100%, 31rem);
+  margin: clamp(0rem, 4vw, 3rem) auto;
+}
+
+.parking-auth input,
+.parking-auth [data-slot="select-trigger"],
+.parking-auth button[type="submit"] {
+  min-height: 44px;
+}
+
+.parking-support {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+@media (max-width: 59.99rem) {
+  .parking-menu[data-slot="button"] {
+    display: inline-flex;
+  }
+
+  .parking-shell--rail .parking-workspace {
+    display: block;
+  }
+
+  .parking-nav:not(.parking-nav--open) {
+    display: none;
+  }
+
+  .parking-nav,
+  .parking-shell--rail .parking-nav {
+    flex-direction: column;
+    border-width: 0 0 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { cn } from 'cn'
@@ -26,13 +26,6 @@ const ROLE_HOME: Record<Role, string> = {
 
 type AppShellUser = Pick<CurrentUser, 'name' | 'role'>
 
-/**
- * Top bar shown on every page, including `/login` and `/register` (D-38):
- * app name, the signed-in user's role home link and every page of that role
- * (`ROLE_LINKS`), plus any page-specific
- * `nav` items, the language toggle, and logout (or login/register links
- * when signed out). Collapses to a menu below `md`.
- */
 export function AppShell({
   user,
   nav = [],
@@ -43,27 +36,39 @@ export function AppShell({
   children: ReactNode
 }) {
   const t = useT()
-  const router = useRouter()
+  const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
   const [logoutError, setLogoutError] = useState<string | null>(null)
 
-  const roleNav: NavItem[] = user
+  const role = user?.role === 'MANAGER' && pathname.startsWith('/staff')
+    ? 'STAFF'
+    : user?.role
+  const rail = role === 'MANAGER'
+  const roleNav = role
     ? [
-        { href: ROLE_HOME[user.role], label: t(`nav.${user.role.toLowerCase()}`) },
-        ...ROLE_LINKS[user.role].map((link) => ({ href: link.href, label: t(link.labelKey) })),
+        { href: ROLE_HOME[role], label: t(`nav.${role.toLowerCase()}`) },
+        ...ROLE_LINKS[role].map((link) => ({ href: link.href, label: t(link.labelKey) })),
+        ...(user?.role === 'MANAGER' && role === 'STAFF'
+          ? [{ href: '/manager', label: t('nav.manager') }]
+          : []),
       ]
-    : []
+    : [
+        { href: '/login', label: t('nav.login') },
+        { href: '/register', label: t('nav.register') },
+      ]
   const navItems = [...roleNav, ...nav]
+  const activeHref = navItems
+    .filter(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href
 
   async function handleLogout() {
     setLoggingOut(true)
     setLogoutError(null)
     try {
-      await fetch('/api/auth/logout', { method: 'POST' })
-      setMenuOpen(false)
-      router.push('/login')
-      router.refresh()
+      const response = await fetch('/api/auth/logout', { method: 'POST' })
+      if (!response.ok) throw new Error('Logout failed')
+      window.location.assign('/login')
     } catch {
       // fetch rejected (offline, DNS failure, etc.) rather than resolving
       setLogoutError(t('common.networkError'))
@@ -73,67 +78,50 @@ export function AppShell({
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="border-b bg-background">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4">
-          <div className="flex min-w-0 items-center gap-3">
-            <Link href="/" className="truncate font-heading text-base font-semibold">
-              {t('app.name')}
-            </Link>
+    <div className={cn('parking-shell', rail && 'parking-shell--rail')}>
+      <header className="parking-header">
+        <div className="parking-header-inner">
+          <Link href="/" className="parking-brand">
+            <span className="parking-mark" aria-hidden="true">P</span>
+            {t('app.name')}
+          </Link>
+          <div className="parking-tools">
+            <LangToggle />
+            {user?.role === 'CUSTOMER' ? <NotificationBell /> : null}
+            {user ? (
+              <Button size="sm" variant="outline" onClick={handleLogout} disabled={loggingOut}>
+                {t('nav.logout')}
+              </Button>
+            ) : null}
+            <Button
+              size="sm"
+              variant="outline"
+              className="parking-menu"
+              aria-controls="parking-navigation"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {t('nav.menu')}
+            </Button>
           </div>
-
-          <button
-            type="button"
-            className="rounded px-2 py-1 text-sm md:hidden"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-expanded={menuOpen}
-            aria-label={t('nav.menu')}
-          >
-            {t('nav.menu')}
-          </button>
-
-          <nav
-            className={cn(
-              'w-full flex-col gap-2 md:w-auto md:flex-row md:flex md:items-center md:gap-4',
-              menuOpen ? 'flex' : 'hidden',
-            )}
-          >
-            {navItems.map((item) => (
-              <Link key={item.href} href={item.href} className="text-sm hover:underline">
-                {item.label}
-              </Link>
-            ))}
-
-            <div className="flex items-center gap-3">
-              <LangToggle />
-              {user?.role === 'CUSTOMER' ? <NotificationBell /> : null}
-              {user ? (
-                <div className="flex flex-col items-end gap-1">
-                  <Button size="sm" variant="outline" onClick={handleLogout} disabled={loggingOut}>
-                    {t('nav.logout')}
-                  </Button>
-                  {logoutError ? (
-                    <span role="alert" className="text-xs text-destructive">
-                      {logoutError}
-                    </span>
-                  ) : null}
-                </div>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <Link href="/login" className="text-sm hover:underline">
-                    {t('nav.login')}
-                  </Link>
-                  <Link href="/register" className="text-sm hover:underline">
-                    {t('nav.register')}
-                  </Link>
-                </div>
-              )}
-            </div>
-          </nav>
+          {logoutError ? <span role="alert" className="text-sm text-destructive">{logoutError}</span> : null}
         </div>
       </header>
-
-      <main className="mx-auto w-full max-w-5xl flex-1 px-3 py-4 sm:px-4">{children}</main>
+      <div className="parking-workspace">
+        <nav id="parking-navigation" className={cn('parking-nav', menuOpen && 'parking-nav--open')} aria-label={t('nav.menu')}>
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={activeHref === item.href ? (pathname === item.href ? 'page' : 'location') : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <main className="parking-main">{children}</main>
+      </div>
     </div>
   )
 }
