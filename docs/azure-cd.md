@@ -23,7 +23,7 @@ For a fresh install, create the private environment file:
     "$app_dir" "$(openssl rand -hex 32)" > "$app_dir/shared/.env")
 ```
 
-If you have an existing installation under `/srv/smart-parking`, stop its service and copy the database and `.env` into the new shared directory before deploying. Make sure your SSH user owns both files, keep the existing `AUTH_SECRET`, and set `DATABASE_URL` to `file:` followed by the absolute path to `shared/parking.db`. For a fresh install, Prisma creates the schema on deploy. Provision initial accounts separately. The seed is for demos.
+If you have an existing installation under `/srv/smart-parking`, stop its service and copy the database and `.env` into the new shared directory before deploying. Make sure your SSH user owns both files, keep the existing `AUTH_SECRET`, and set `DATABASE_URL` to `file:` followed by the absolute path to `shared/parking.db`. For a fresh install, Prisma creates the schema on deploy. The hosted seed creates Manager and Staff demo accounts after migration. From a private SSH session on the VM, read `~/smart-parking/shared/demo-credentials.json` for their generated passwords. The login emails are `hosted-manager@demo.local` and `hosted-staff@demo.local`. Keep the file private. Redeployments preserve existing accounts and passwords.
 
 Run this in the same SSH session to create or update the systemd unit. The example uses `/usr/bin/npm`. Adjust it if system-wide npm is installed elsewhere.
 

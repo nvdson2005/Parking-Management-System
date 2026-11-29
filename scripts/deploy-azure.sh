@@ -23,6 +23,7 @@ if [[ -f "$database" ]]; then
     printf 'SQLite backup saved to %s\n' "$backup"
 fi
 ./node_modules/.bin/prisma migrate deploy
+node --env-file=.env --import tsx prisma/seed-hosted.ts "$root/shared/demo-credentials.json"
 
 ln -sfnT "$release" "$root/current.next"
 mv -Tf "$root/current.next" "$root/current"
