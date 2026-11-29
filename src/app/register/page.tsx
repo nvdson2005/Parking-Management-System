@@ -25,6 +25,10 @@ export default function RegisterPage() {
   const [password, setPassword] = useState('')
   const [name, setName] = useState('')
   const [userGroup, setUserGroup] = useState<UserGroup>('STUDENT')
+  const userGroups = [
+    { value: 'STUDENT', label: t('auth.register.userGroupStudent') },
+    { value: 'LECTURER_STAFF', label: t('auth.register.userGroupLecturerStaff') },
+  ]
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
 
@@ -93,15 +97,16 @@ export default function RegisterPage() {
             </div>
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="userGroup">{t('auth.register.userGroup')}</Label>
-              <Select value={userGroup} onValueChange={(value) => setUserGroup(value as UserGroup)}>
+              <Select items={userGroups} value={userGroup} onValueChange={(value) => setUserGroup(value as UserGroup)}>
                 <SelectTrigger id="userGroup" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="STUDENT">{t('auth.register.userGroupStudent')}</SelectItem>
-                  <SelectItem value="LECTURER_STAFF">
-                    {t('auth.register.userGroupLecturerStaff')}
-                  </SelectItem>
+                  {userGroups.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>

@@ -34,6 +34,10 @@ export default function VehiclesPage() {
   const [loading, setLoading] = useState(true)
   const [plate, setPlate] = useState('')
   const [vehicleType, setVehicleType] = useState<VehicleTypeCode>('MOTORBIKE')
+  const vehicleTypes = [
+    { value: 'MOTORBIKE', label: t('availability.vehicleTypes.MOTORBIKE') },
+    { value: 'CAR', label: t('availability.vehicleTypes.CAR') },
+  ]
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [removingId, setRemovingId] = useState<string | null>(null)
@@ -124,13 +128,16 @@ export default function VehiclesPage() {
             </div>
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="vehicleType">{t('vehicles.vehicleType')}</Label>
-              <Select value={vehicleType} onValueChange={(value) => setVehicleType(value as VehicleTypeCode)}>
+              <Select items={vehicleTypes} value={vehicleType} onValueChange={(value) => setVehicleType(value as VehicleTypeCode)}>
                 <SelectTrigger id="vehicleType" className="w-full sm:w-40">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="MOTORBIKE">{t('availability.vehicleTypes.MOTORBIKE')}</SelectItem>
-                  <SelectItem value="CAR">{t('availability.vehicleTypes.CAR')}</SelectItem>
+                  {vehicleTypes.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>

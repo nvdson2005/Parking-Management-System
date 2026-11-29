@@ -101,6 +101,7 @@ export function ExitForm() {
   const preview = state.shown?.preview ?? null
   const [note, setNote] = useState('')
   const [gate, setGate] = useState<GateCode>(DEFAULT_GATE)
+  const gates = GATES.map((value) => ({ value, label: t(`gates.${value}`) }))
   const effectiveMethod = model.effectiveMethod()
 
   async function handlePreview(e: FormEvent) {
@@ -173,14 +174,14 @@ export function ExitForm() {
 
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="gate">{t('exit.gate')}</Label>
-            <Select value={gate} onValueChange={(value) => setGate((value as GateCode) ?? DEFAULT_GATE)}>
+            <Select items={gates} value={gate} onValueChange={(value) => setGate((value as GateCode) ?? DEFAULT_GATE)}>
               <SelectTrigger id="gate">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {GATES.map((g) => (
-                  <SelectItem key={g} value={g}>
-                    {t(`gates.${g}`)}
+                {gates.map((item) => (
+                  <SelectItem key={item.value} value={item.value}>
+                    {item.label}
                   </SelectItem>
                 ))}
               </SelectContent>
