@@ -106,7 +106,7 @@ on the staff page (150 → 149) via the SSE stream.
 
 ## Demo accounts
 
-All accounts share the password **`password123`**.
+The local demo accounts below share the password **`password123`**.
 
 | Role | Email | Count |
 |---|---|---|
@@ -116,6 +116,20 @@ All accounts share the password **`password123`**.
 
 Each customer is seeded with one motorbike. Odd-numbered customers are in the
 `STUDENT` fee group, even-numbered in `LECTURER_STAFF`.
+
+### Hosted demo accounts
+
+The Azure deployment creates these accounts after database migrations:
+
+| Role | Login email |
+|---|---|
+| Manager | `hosted-manager@demo.local` |
+| Staff | `hosted-staff@demo.local` |
+
+Each account has a generated password. The VM deploy user can read them from
+`~/smart-parking/shared/demo-credentials.json` in a private SSH session.
+Redeployments preserve existing accounts and passwords. See the
+[Azure deployment guide](docs/azure-cd.md).
 
 ## Pages
 
