@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-root=/srv/smart-parking
+root="$HOME/smart-parking"
 release="${1:?Pass the extracted release directory}"
 database="$root/shared/parking.db"
 service=smart-parking.service

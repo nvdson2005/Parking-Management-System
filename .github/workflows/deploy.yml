@@ -59,8 +59,8 @@ jobs:
           git archive "$GITHUB_SHA" | ssh -T -i "$key" \
             -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             -o UserKnownHostsFile="$hosts" -o ConnectTimeout=15 \
-            "$target" "install -d /srv/smart-parking/releases &&
-              release=\$(mktemp -d /srv/smart-parking/releases/$GITHUB_SHA.XXXXXX) &&
+            "$target" "install -d -m 0700 \"\$HOME/smart-parking/releases\" &&
+              release=\$(mktemp -d \"\$HOME/smart-parking/releases/$GITHUB_SHA.XXXXXX\") &&
               tar -xf - -C \"\$release\" &&
               bash \"\$release/scripts/deploy-azure.sh\" \"\$release\""
 
