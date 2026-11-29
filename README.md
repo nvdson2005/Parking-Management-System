@@ -14,7 +14,14 @@ Built with Next.js 15 (App Router), React 19, Prisma + SQLite, and Zod.
 - **Node.js ≥ 20**
 - npm (bundled with Node)
 
-## Setup
+## Run the demo locally
+
+Clone the repository and open its folder:
+
+```bash
+git clone https://github.com/nvdson2005/Parking-Management-System.git
+cd Parking-Management-System
+```
 
 ```bash
 npm ci
@@ -25,7 +32,10 @@ npm run db:seed
 npm run dev
 ```
 
-The app runs at http://localhost:3000.
+Keep the development server running and open http://localhost:3000/login.
+Use the [seeded demo accounts](#demo-accounts) and follow the
+[demo walkthrough](#demo-walkthrough). Use separate browser profiles for the
+customer, staff, and manager so each role keeps its own session.
 
 `npx prisma migrate reset --force` runs the migrations **and** the seed script
 (`prisma/seed.ts`) after erasing the configured database. Use it only to reset
@@ -147,7 +157,7 @@ Each customer is seeded with one motorbike. Odd-numbered customers are in the
 | GET | `/api/access-logs?limit=` | Manager | Access log, newest first (`limit` 1-500, default 200) |
 | GET | `/api/payments?from=&to=` | Manager / Customer | Manager: all confirmed payments in the range; Customer: own parking history |
 
-## Demo script (spec §9)
+## Demo walkthrough
 
 Use separate browsers/profiles per role so you can watch live updates.
 
