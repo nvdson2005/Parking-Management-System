@@ -161,6 +161,9 @@ export const vi = {
   },
   sessions: {
     title: 'Phiên đỗ xe đang mở',
+    closedTitle: 'Phiên đỗ xe đã đóng',
+    filter: 'Trạng thái phiên đỗ xe',
+    closedEmpty: 'Không có phiên đỗ xe nào đã đóng.',
     plate: 'Biển số',
     zone: 'Khu vực',
     entryTime: 'Giờ vào',

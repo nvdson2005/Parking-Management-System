@@ -94,7 +94,7 @@ async function journey(page: Page) {
   ])
   await pause(delay)
   await visit(page, '/staff/sessions')
-  const detail = page.locator('main a[href^="/staff/sessions/"]').first()
+  const detail = page.getByRole('link', { name: '29A-01001', exact: true })
   const href = await detail.getAttribute('href')
   if (!href) throw new Error('No staff session detail link')
   await detail.click()
@@ -115,6 +115,15 @@ async function journey(page: Page) {
     confirmExit.click(),
   ])
   await pause(delay)
+  await visit(page, '/staff/sessions')
+  const closedList = '/staff/sessions?status=CLOSED'
+  await page.getByRole('link', { name: 'Closed parking sessions', exact: true }).click()
+  await capture(page, closedList, 'staff-closed-sessions')
+  const maskedPlate = '***-**001'
+  await page.getByRole('row').filter({ has: page.locator(`a[href="${href}"]`) })
+    .getByRole('link', { name: maskedPlate, exact: true }).click()
+  await page.locator('main').getByText(maskedPlate, { exact: true }).waitFor()
+  await capture(page, href, 'staff-closed-session-detail')
   await logout(page)
 
   await login(page, 'manager', 'manager1@demo.local')

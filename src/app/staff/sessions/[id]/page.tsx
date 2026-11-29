@@ -56,7 +56,7 @@ export default async function StaffSessionDetailPage({
 
   return (
     <div className="flex flex-col gap-4">
-      <Link href="/staff/sessions" className="text-sm hover:underline">
+      <Link href={closed ? '/staff/sessions?status=CLOSED' : '/staff/sessions'} className="text-sm hover:underline">
         ← {t(dict, 'sessions.back')}
       </Link>
       <h1 className="font-heading text-xl font-semibold">{t(dict, 'sessions.detailTitle')}</h1>

@@ -9,3 +9,9 @@ Use a Playwright TypeScript runner at the existing e2e entry points and install 
 ## Constitution check
 
 The design leaves the API, service layer, SQLite lock, SSE, auth, and fee logic boundaries intact. Verify the existing suite alongside the added browser coverage. Check English and Vietnamese and ensure the demo uses isolated data.
+
+## Staff session history follow-up
+
+Use the existing sessions service with the status selected on the server page.
+Keep the role guard and plate presentation rules. Localize the filter and empty
+state, return from detail to the matching list, and verify the flow in the demo.

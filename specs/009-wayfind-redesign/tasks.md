@@ -7,3 +7,5 @@
 - [x] T005 Verify the app and demo, review Hallmark render checks, and sync CodeGraph.
 
 The production build and Playwright walkthrough passed. Vitest passed all 403 tests against a fresh temporary SQLite database. Lint and the Hallmark sign-in render had zero failures and two warnings each.
+
+- [x] T006 Add and verify Staff closed-session browsing and demo evidence (Q46).

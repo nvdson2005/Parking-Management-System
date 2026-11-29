@@ -18,3 +18,8 @@
 ## Acceptance
 
 Verify 21 screenshot paths against the route inventory. Verify each corresponding Stitch screen. Run the demo, lint, tests, and build. Check the redesigned shell at desktop and mobile widths.
+
+## Staff session history follow-up
+
+Staff can switch between open and closed sessions. Closed plates remain masked
+in the list and detail. The demo shows both views for a vehicle it checks out.

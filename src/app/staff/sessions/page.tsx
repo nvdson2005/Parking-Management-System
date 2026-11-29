@@ -12,20 +12,34 @@ import {
   TableRow,
 } from '@/components/ui/table'
 
-export default async function StaffSessionsPage() {
+export default async function StaffSessionsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ status?: string | string[] }>
+}) {
   const user = await requireRole('STAFF', 'MANAGER')
   const lang = await getLang()
   const dict = getDict(lang)
 
   // Same data as GET /api/sessions (A-65, KB-15); plates already go through presentPlate.
-  const sessions = await listSessions(db, { status: 'OPEN' }, user)
+  const status = (await searchParams).status === 'CLOSED' ? 'CLOSED' : 'OPEN'
+  const closed = status === 'CLOSED'
+  const sessions = await listSessions(db, { status }, user)
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="font-heading text-xl font-semibold">{t(dict, 'sessions.title')}</h1>
+      <h1 className="font-heading text-xl font-semibold">{t(dict, closed ? 'sessions.closedTitle' : 'sessions.title')}</h1>
+      <nav aria-label={t(dict, 'sessions.filter')} className="flex flex-wrap gap-4">
+        <Link href="/staff/sessions" aria-current={closed ? undefined : 'page'} className="underline aria-[current=page]:font-semibold">
+          {t(dict, 'sessions.title')}
+        </Link>
+        <Link href="/staff/sessions?status=CLOSED" aria-current={closed ? 'page' : undefined} className="underline aria-[current=page]:font-semibold">
+          {t(dict, 'sessions.closedTitle')}
+        </Link>
+      </nav>
 
       {sessions.length === 0 ? (
-        <p className="text-sm text-muted-foreground">{t(dict, 'sessions.empty')}</p>
+        <p className="text-sm text-muted-foreground">{t(dict, closed ? 'sessions.closedEmpty' : 'sessions.empty')}</p>
       ) : (
         <Table>
           <TableHeader>

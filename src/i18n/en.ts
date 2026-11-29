@@ -162,6 +162,9 @@ export const en: Dict = {
   },
   sessions: {
     title: 'Open parking sessions',
+    closedTitle: 'Closed parking sessions',
+    filter: 'Session status',
+    closedEmpty: 'There are no closed sessions.',
     plate: 'License plate',
     zone: 'Zone',
     entryTime: 'Entry time',

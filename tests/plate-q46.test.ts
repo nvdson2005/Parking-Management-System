@@ -18,6 +18,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { db } from '@/server/db'
 import { resetDb, makeFixture, type Fixture } from './helpers/db'
 import { listSessions } from '@/server/services/sessions'
+import StaffSessionsPage from '@/app/staff/sessions/page'
 import SessionDetailPage from '@/app/staff/sessions/[id]/page'
 
 // vitest compiles JSX with the classic runtime, which needs React in scope.
@@ -73,6 +74,25 @@ describe('session lists and GET /api/sessions (listSessions)', () => {
     await session('CLOSED')
     expect((await listSessions(db, { status: 'OPEN' }, staff))[0].plate).toBe(PLATE)
     expect((await listSessions(db, { status: 'CLOSED' }, staff))[0].plate).toBe(MASKED)
+  })
+
+  it('Staff can browse closed sessions with masked plates from the open list', async () => {
+    currentUser = staff
+    const open = await session('OPEN')
+    const closed = await session('CLOSED')
+    const renderList = async (status?: string) =>
+      renderToStaticMarkup(await StaffSessionsPage({ searchParams: Promise.resolve({ status }) }))
+
+    const openList = await renderList()
+    expect(openList).toContain('/staff/sessions?status=CLOSED')
+    expect(openList).toContain(`/staff/sessions/${open.id}`)
+    expect(openList).not.toContain(`/staff/sessions/${closed.id}`)
+
+    const closedList = await renderList('CLOSED')
+    expect(closedList).toContain(`/staff/sessions/${closed.id}`)
+    expect(closedList).toContain(MASKED)
+    expect(closedList).not.toContain(PLATE)
+    expect(closedList).not.toContain(`/staff/sessions/${open.id}`)
   })
 
   it('Manager: closed sessions in full', async () => {
