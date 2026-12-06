@@ -379,7 +379,26 @@ export const vi = {
     seedLabel: 'Seed (tuỳ chọn)',
     seedPlaceholder: 'ngẫu nhiên',
     minSessionsLabel: 'Ít nhất N lượt gửi (đếm lượt vào, không đếm sự kiện)',
-    needsReset: 'Khu vực đang đầy. Chạy npm run db:reset trước kịch bản tiếp theo.',
+    needsReset: 'Khu vực vẫn đang đầy. Dùng nút Xóa dữ liệu gửi xe bên dưới để giải phóng chỗ.',
+    reset: {
+      title: 'Đặt lại dữ liệu',
+      description: 'Mỗi thao tác sẽ xóa vĩnh viễn tất cả bản ghi trong nhóm đã chọn, kể cả dữ liệu phát sinh khi sử dụng bình thường.',
+      activity: {
+        label: 'Xóa dữ liệu gửi xe',
+        confirm: 'Xóa vĩnh viễn mọi lượt gửi xe (kể cả lượt đang mở), sự kiện gửi xe, thanh toán và đặt chỗ?',
+      },
+      guestVehicles: {
+        label: 'Xóa xe khách vãng lai và dữ liệu gửi xe',
+        confirm: 'Xóa vĩnh viễn mọi xe không có chủ đã đăng ký, lượt gửi xe (kể cả lượt đang mở), sự kiện gửi xe, thanh toán và đặt chỗ?',
+      },
+      notifications: {
+        label: 'Xóa thông báo',
+        confirm: 'Xóa vĩnh viễn toàn bộ thông báo trong ứng dụng của tất cả người dùng?',
+      },
+      pending: 'Đang xóa dữ liệu…',
+      success: 'Đã xóa dữ liệu đã chọn.',
+      failure: 'Không thể xác nhận kết quả. Hãy kiểm tra dữ liệu trước khi thử lại.',
+    },
     exceptionsTitle: 'Ngoại lệ',
     outcomeLabel: 'Kết quả',
     instructionsLabel: 'Hướng dẫn cho nhân viên',

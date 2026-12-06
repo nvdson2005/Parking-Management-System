@@ -1,4 +1,3 @@
-import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it, vi } from 'vitest'
 import RegisterPage from '@/app/register/page'
@@ -16,11 +15,9 @@ it.each([
 ] as const)('renders translated closed dropdowns in %s', (lang, labels) => {
   const selectedLabels = [RegisterPage, VehiclesPage, ExitForm].map((Component) => {
     const html = renderToStaticMarkup(
-      createElement(I18nProvider, {
-        lang,
-        dict: getDict(lang),
-        children: createElement(Component),
-      }),
+      <I18nProvider lang={lang} dict={getDict(lang)}>
+        <Component />
+      </I18nProvider>,
     )
     return html.match(/data-slot="select-value"[^>]*>([^<]*)<\/span>/)?.[1]
   })

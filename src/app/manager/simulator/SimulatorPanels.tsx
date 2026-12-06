@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { RESET_GROUPS, type ResetGroup } from '@/lib/simulator-reset'
 import { useT } from '@/components/I18nProvider'
 
 type LiveResult = { entries: number; exits: number; rejected: number; sessions: number; seed: number }
@@ -52,6 +53,36 @@ export function SimulatorPanels({ defaultCount }: { defaultCount: number }) {
   const [historyBusy, setHistoryBusy] = useState(false)
   const [historyResult, setHistoryResult] = useState<HistoryResult | null>(null)
   const [historyError, setHistoryError] = useState<string | null>(null)
+
+  const [resetBusy, setResetBusy] = useState(false)
+  const [resetFeedback, setResetFeedback] = useState<{ message: string; error: boolean } | null>(null)
+
+  async function reset(group: ResetGroup) {
+    if (!window.confirm(t(`simulator.reset.${group}.confirm`))) return
+
+    setResetBusy(true)
+    setResetFeedback(null)
+    try {
+      const { ok, data } = await post({ action: 'reset', group })
+      if (!ok) {
+        setResetFeedback({
+          message: t(`errors.${(data as { error?: string }).error ?? 'UNKNOWN_CODE'}`),
+          error: true,
+        })
+        return
+      }
+      if (group !== 'notifications') {
+        setLiveResult(null)
+        setExResult(null)
+        setHistoryResult(null)
+      }
+      setResetFeedback({ message: t('simulator.reset.success'), error: false })
+    } catch {
+      setResetFeedback({ message: t('simulator.reset.failure'), error: true })
+    } finally {
+      setResetBusy(false)
+    }
+  }
 
   async function fireLive() {
     setLiveBusy(true)
@@ -149,7 +180,7 @@ export function SimulatorPanels({ defaultCount }: { defaultCount: number }) {
               />
               {t('simulator.minSessionsLabel')}
             </label>
-            <Button onClick={fireLive} disabled={liveBusy}>
+            <Button onClick={fireLive} disabled={resetBusy || liveBusy}>
               {liveBusy ? t('simulator.firing') : t('simulator.fire')}
             </Button>
           </div>
@@ -177,7 +208,7 @@ export function SimulatorPanels({ defaultCount }: { defaultCount: number }) {
                 key={ex}
                 variant="outline"
                 size="sm"
-                disabled={exBusy !== null}
+                disabled={resetBusy || exBusy !== null}
                 onClick={() => fireException(ex)}
               >
                 {t(`simulator.exceptions.${ex}`)}
@@ -242,7 +273,7 @@ export function SimulatorPanels({ defaultCount }: { defaultCount: number }) {
                 className="w-32"
               />
             </div>
-            <Button onClick={generate} disabled={historyBusy}>
+            <Button onClick={generate} disabled={resetBusy || historyBusy}>
               {historyBusy ? t('simulator.generating') : t('simulator.generate')}
             </Button>
           </div>
@@ -256,6 +287,32 @@ export function SimulatorPanels({ defaultCount }: { defaultCount: number }) {
               {fill(t('simulator.historyResult'), historyResult)}
             </p>
           ) : null}
+        </CardContent>
+      </Card>
+      <Card className="md:col-span-2">
+        <CardHeader>
+          <CardTitle>{t('simulator.reset.title')}</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-3">
+          <p className="text-sm text-muted-foreground">{t('simulator.reset.description')}</p>
+          <div className="flex flex-wrap gap-2">
+            {RESET_GROUPS.map((group) => (
+              <Button
+                key={group}
+                variant="destructive"
+                disabled={resetBusy || liveBusy || exBusy !== null || historyBusy}
+                onClick={() => reset(group)}
+              >
+                {t(`simulator.reset.${group}.label`)}
+              </Button>
+            ))}
+          </div>
+          {resetBusy && <p role="status" className="text-sm">{t('simulator.reset.pending')}</p>}
+          {resetFeedback && (
+            <p role={resetFeedback.error ? 'alert' : 'status'} className={resetFeedback.error ? 'text-sm text-destructive' : 'text-sm'}>
+              {resetFeedback.message}
+            </p>
+          )}
         </CardContent>
       </Card>
     </div>

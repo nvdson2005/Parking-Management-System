@@ -1,3 +1,6 @@
+import { z } from 'zod'
+import { RESET_GROUPS } from '@/lib/simulator-reset'
+import { resetSimulatorData } from '@/server/services/simulator-reset'
 import { db } from '@/server/db'
 import { handle, readJsonObject } from '@/server/api'
 import { requireRole } from '@/server/auth/rbac'
@@ -9,6 +12,8 @@ import {
   runSimulatorExclusive,
   type ExceptionCode,
 } from '@/server/services/simulator'
+
+const resetGroup = z.enum(RESET_GROUPS)
 
 const EXCEPTIONS: ExceptionCode[] = ['EX01', 'EX02', 'EX03', 'EX04', 'EX05']
 
@@ -31,6 +36,13 @@ export const POST = handle(async (req) => {
   const body = await readJsonObject(req)
   const action = body.action
 
+  if (action === 'reset') {
+    if (req.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
+      throw new DomainError('VALIDATION', 'Expected a JSON request')
+    }
+    const group = resetGroup.parse(body.group)
+    return runSimulatorExclusive(() => resetSimulatorData(db, group))
+  }
   if (action === 'live') {
     const opts = {
       seed: body.seed === undefined ? undefined : asInt(body.seed),

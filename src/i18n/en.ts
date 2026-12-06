@@ -380,7 +380,26 @@ export const en: Dict = {
     seedLabel: 'Seed (optional)',
     seedPlaceholder: 'random',
     minSessionsLabel: 'At least N sessions (counts entries, not events)',
-    needsReset: 'Zone left full. Run npm run db:reset before the next scenario.',
+    needsReset: 'The zone is still full. Use Reset parking activity below to clear it.',
+    reset: {
+      title: 'Reset data',
+      description: 'Each reset permanently deletes all records in the selected group, including records created during normal use.',
+      activity: {
+        label: 'Reset parking activity',
+        confirm: 'Permanently delete all parking sessions (including open sessions), session events, payments, and reservations?',
+      },
+      guestVehicles: {
+        label: 'Reset guest vehicles and parking activity',
+        confirm: 'Permanently delete all vehicles without a registered owner, parking sessions (including open sessions), session events, payments, and reservations?',
+      },
+      notifications: {
+        label: 'Clear notifications',
+        confirm: 'Permanently delete all in-app notifications for all users?',
+      },
+      pending: 'Resetting data…',
+      success: 'The selected data was cleared.',
+      failure: 'Could not confirm the reset. Check the data before trying again.',
+    },
     exceptionsTitle: 'Exceptions',
     outcomeLabel: 'Outcome',
     instructionsLabel: 'Staff instructions',
